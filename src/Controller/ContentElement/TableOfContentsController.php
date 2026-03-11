@@ -17,8 +17,6 @@ use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\StringUtil;
-use Contao\System;
-use Contao\Template;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -27,11 +25,10 @@ class TableOfContentsController extends AbstractContentElementController
 {
     protected function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
-
         $arrSelector = StringUtil::deserialize($model->toc_articleSelector);
 
-        $selectorType = $arrSelector['unit'] ?? "id";
-        $articleSelector = $arrSelector['value'] ?? "main";
+        $selectorType = $arrSelector['unit'] ?? 'id';
+        $articleSelector = $arrSelector['value'] ?? 'main';
 
         $template->set('selectorType', $selectorType);
         $template->set('articleSelector', $articleSelector);
