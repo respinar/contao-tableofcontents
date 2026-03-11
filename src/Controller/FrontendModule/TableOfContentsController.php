@@ -17,8 +17,6 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\ModuleModel;
 use Contao\StringUtil;
-use Contao\System;
-use Contao\Template;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -29,13 +27,13 @@ class TableOfContentsController extends AbstractFrontendModuleController
     {
         $arrSelector = StringUtil::deserialize($model->toc_articleSelector);
 
-        $selectorType = $arrSelector['unit'] ?? "id";
-        $articleSelector = $arrSelector['value'] ?? "main";
+        $selectorType = $arrSelector['unit'] ?? 'id';
+        $articleSelector = $arrSelector['value'] ?? 'main';
 
         $template->set('selectorType', $selectorType);
         $template->set('articleSelector', $articleSelector);
         $template->set('headingSelector', $model->toc_headingSelector);
-    
+
         // $GLOBALS['TL_CSS'][] = 'bundles/respinarcontaotoc/css/toc.css';
         $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinarcontaotoc/js/toc.js';
 
