@@ -14,7 +14,8 @@
         "contao/core-bundle": "^5.3"
     },
     "require-dev": {
-        "contao/manager-plugin": "^2.0"
+        "contao/manager-plugin": "^2.0",
+        "contao/easy-coding-standard": "^6.14"
     },
     "conflict": {
         "contao/manager-plugin": "<2.0 || >=3.0"
@@ -23,8 +24,16 @@
         "psr-4": {
             "Respinar\\TocBundle\\": "src/"
         }
-    },    
+    },
     "extra": {
-        "contao-manager-plugin": "Respinar\\ContaoTocBundle\\ContaoManager\\Plugin"
+        "contao-manager-plugin": "Respinar\\TocBundle\\ContaoManager\\Plugin"
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "php-http/discovery": true,
+            "contao/manager-plugin": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
     }
 }
