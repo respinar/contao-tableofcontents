@@ -1,5 +1,5 @@
 .table-of-contents {
-    background-color:  #f1f1f1;
+    background-color: #f1f1f1;
     width: max-content;
     max-width: 95%;
     min-height: 9rem;
@@ -8,22 +8,6 @@
     outline: 1px solid #ddd;
     position: relative;
     border-radius: 0.4rem;
-}
-.table-of-contents__checkbox {
-    display: inline-block;
-    position: absolute;
-    top: 0.8rem;
-    inset-inline-end: 1rem;
-    width: 1rem;
-    height: 1rem;
-    opacity: 0.4;
-}
-.table-of-contents__checkbox:hover {
-    cursor: pointer;
-    opacity: 0.7;
-}
-.table-of-contents input:checked ~ ol {
-    display: none;
 }
 .table-of-contents ol {
     border-top: 1px solid #ddd;
@@ -48,8 +32,8 @@
     padding: 0;
     font-size: 1rem;
 }
-@media (min-width: 900px ) {
-.table-of-contents {
+@media (min-width: 900px) {
+    .table-of-contents {
         max-width: 70%;
         margin-block: 1.5rem;
         box-shadow: 4px 4px 6px 6px #fafcff, -4px -4px 6px 6px #fafcff;
