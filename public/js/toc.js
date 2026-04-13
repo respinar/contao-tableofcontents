@@ -1,82 +1,92 @@
 /*
- ---Table of Contents Js ------
- --- TechinDetail.com ------
-*/
+ * Table of Contents JS
+ */
 
-function toc(selectorType,articleSelector, headingSelector) {
-  window.addEventListener("DOMContentLoaded", (event) => {
+function toc(tocId, selectorType, articleSelector, headingSelector) {
+  const buildToc = () => {
+    let article;
 
-    let headings;
-
-    if (selectorType == 'id') {
-      const article = document.getElementById(articleSelector);
-      headings = Array.from(article.querySelectorAll(headingSelector));
+    if (selectorType === 'id') {
+      article = document.getElementById(articleSelector);
     } else {
-      const article = document.getElementsByClassName(articleSelector)[0];
-      headings = Array.from(article.querySelectorAll(headingSelector));
+      article = document.getElementsByClassName(articleSelector)[0];
     }
-    
-    const toc = document.getElementById("toc");
+
+    if (!article) {
+      return;
+    }
+
+    const tocElement = document.getElementById(tocId);
+    if (!tocElement) {
+      return;
+    }
+
+    const headings = Array.from(article.querySelectorAll(headingSelector));
     const totalHeadings = headings.length;
 
-    let tocOl = document.createElement("ol");
-    let tocFragment = new DocumentFragment();
+    if (totalHeadings < 1) {
+      tocElement.style.display = "none";
+      return;
+    }
+
+    const tocOl = document.createElement("ol");
+    const tocFragment = new DocumentFragment();
     let mainLi = null;
     let subUl = null;
-    let subLi = null;
     let isSibling = false;
 
     let h2Index = 0;
     let h3Index = 1;
 
-    if (totalHeadings > 1) {
-      for (let element of headings) {
-        let anchor = document.createElement("a");
-        let anchorText = element.textContent;
-        anchor.innerText = anchorText;
-        //let elementId = anchorText.replaceAll(" ", "-").toLowerCase();
-        let level = element.nodeName;
+    for (const element of headings) {
+      const anchor = document.createElement("a");
+      anchor.innerText = element.textContent;
+      const level = element.nodeName;
 
-        let elementId;
+      let elementId;
 
-        if ("H2" === level) {
-          h2Index++;
-          elementId = "toc-" + h2Index;
-          h3Index = 1;
-        }
-        if ("H3" === level) {
+      if ("H2" === level) {
+        h2Index++;
+        elementId = "toc-" + h2Index;
+        h3Index = 1;
+      } else if ("H3" === level) {
         elementId = "toc-" + h2Index + "-" + h3Index++;
-        }
-
-        element.id = elementId;
-
-        anchor.href = window.location.pathname + "#" + elementId;
-
-        if ("H3" === level) {
-          if (mainLi) {
-            subLi = document.createElement("li");
-            subLi.appendChild(anchor);
-
-            if (isSibling === false) {
-              subUl = document.createElement("ul");
-            }
-            subUl.appendChild(subLi);
-            mainLi.appendChild(subUl);
-
-            isSibling = true;
-          }
-        } else {
-          mainLi = document.createElement("li");
-          mainLi.appendChild(anchor);
-          tocFragment.appendChild(mainLi);
-          isSibling = false;
-          subUl = null;
-        }
+      } else {
+        continue;
       }
-      tocOl.append(tocFragment);
-      toc.append(tocOl);
-    } else {
-      toc.style.display = "none";
+
+      element.id = elementId;
+      anchor.href = "#" + elementId;
+
+      if ("H3" === level) {
+        if (mainLi) {
+          const subLi = document.createElement("li");
+          subLi.appendChild(anchor);
+
+          if (!isSibling) {
+            subUl = document.createElement("ul");
+          }
+          subUl.appendChild(subLi);
+          mainLi.appendChild(subUl);
+
+          isSibling = true;
+        }
+      } else {
+        mainLi = document.createElement("li");
+        mainLi.appendChild(anchor);
+        tocFragment.appendChild(mainLi);
+        isSibling = false;
+        subUl = null;
+      }
     }
-  })
+
+    tocOl.appendChild(tocFragment);
+    tocElement.appendChild(tocOl);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildToc);
+  } else {
+    buildToc();
+  }
 }
