@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.1">
   <file datatype="php" source-language="en">
     <body>
@@ -14,7 +14,7 @@
       <trans-unit id="tl_content.toc_articleSelector.1">
         <source>Enter a css id or class name. The priority is with id. Leave empty to use #main.</source>
       </trans-unit>
-       <trans-unit id="tl_content.toc_headingSelector.0">
+      <trans-unit id="tl_content.toc_headingSelector.0">
         <source>Headings</source>
       </trans-unit>
       <trans-unit id="tl_content.toc_headingSelector.1">

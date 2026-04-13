@@ -1,7 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.1">
   <file datatype="php" source-language="en">
     <body>
+      <trans-unit id="tl_module.toc_headline.0">
+        <source>Title of Table</source>
+      </trans-unit>
+      <trans-unit id="tl_module.toc_headline.1">
+        <source>Add a custom title.</source>
+      </trans-unit>
+      <trans-unit id="tl_module.toc_articleSelector.0">
+        <source>Article selector</source>
+      </trans-unit>
+      <trans-unit id="tl_module.toc_articleSelector.1">
+        <source>Enter a css id or class name. The priority is with id. Leave empty to use #main.</source>
+      </trans-unit>
+      <trans-unit id="tl_module.toc_headingSelector.0">
+        <source>Headings</source>
+      </trans-unit>
+      <trans-unit id="tl_module.toc_headingSelector.1">
+        <source>Select headings that want to be in table.</source>
+      </trans-unit>
       <trans-unit id="tl_module.toc_legend">
         <source>Table of Contents</source>
       </trans-unit>
