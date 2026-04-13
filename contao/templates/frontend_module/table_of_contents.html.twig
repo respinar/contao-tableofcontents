@@ -1,14 +1,13 @@
 {% block content %}
-  
-  <div id="toc" class="table-of-contents" role="doc-toc">
-    <{{headline.tag_name}} class="table-of-contents__heading">
+
+  <div id="{{ tocId }}" class="table-of-contents" role="doc-toc">
+    <{{headline.tag_name}} id="{{ tocId }}-heading" class="table-of-contents__heading">
       {{ headline.text }}
     </{{headline.tag_name}}>
-    {# <input type="checkbox" id="toc-checkbox"> #}
   </div>
-  
+
   <script>
-    toc("{{ selectorType }}", "{{ articleSelector }}", "{{ headingSelector }}");
+    toc({{ tocId|json_encode|raw }}, {{ selectorType|json_encode|raw }}, {{ articleSelector|json_encode|raw }}, {{ headingSelector|json_encode|raw }});
   </script>
-  
+
 {% endblock %}
