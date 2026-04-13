@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of Contao Table of Contents Bundle.
  *
- * (c) Hamid Peywasti 2024 <hamid@respinar.com>
+ * (c) Hamid Peywasti
  *
  * @license MIT
  */
@@ -23,7 +23,7 @@ class Plugin implements BundlePluginInterface
     public function getBundles(ParserInterface $parser): array
     {
         return [
-            BundleConfig::create(RespinarContaoTocBundle::class)
+            BundleConfig::create(RespinarTocBundle::class)
                 ->setLoadAfter([ContaoCoreBundle::class]),
         ];
     }
