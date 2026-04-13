@@ -33,7 +33,7 @@ class TableOfContentsController extends AbstractContentElementController
         $template->set('selectorType', $selectorType);
         $template->set('articleSelector', $articleSelector);
         $template->set('headingSelector', $model->toc_headingSelector);
-        $template->set('tocId', 'toc-ce-' . $model->id);
+        $template->set('tocId', 'toc-ce-'.$model->id);
 
         $GLOBALS['TL_CSS'][] = 'bundles/respinartoc/css/toc.css';
         $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinartoc/js/toc.js';
