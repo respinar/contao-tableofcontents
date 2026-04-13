@@ -21,7 +21,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Respinar\\ContaoTocBundle\\": "src/"
+            "Respinar\\TocBundle\\": "src/"
         }
     },    
     "extra": {

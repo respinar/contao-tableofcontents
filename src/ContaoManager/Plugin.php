@@ -10,13 +10,13 @@ declare(strict_types=1);
  * @license MIT
  */
 
-namespace Respinar\ContaoTocBundle\ContaoManager;
+namespace Respinar\TocBundle\ContaoManager;
 
 use Contao\CoreBundle\ContaoCoreBundle;
 use Contao\ManagerPlugin\Bundle\BundlePluginInterface;
 use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
 use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
-use Respinar\ContaoTocBundle\RespinarContaoTocBundle;
+use Respinar\TocBundle\RespinarTocBundle;
 
 class Plugin implements BundlePluginInterface
 {

@@ -10,12 +10,12 @@ declare(strict_types=1);
  * @license MIT
  */
 
-namespace Respinar\ContaoTocBundle;
+namespace Respinar\TocBundle;
 
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-class RespinarContaoTocBundle extends Bundle
+class RespinarTocBundle extends Bundle
 {
     #[\Override]
     public function getPath(): string
