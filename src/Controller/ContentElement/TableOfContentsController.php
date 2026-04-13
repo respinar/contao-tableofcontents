@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of Contao Table of Contents Bundle.
  *
- * (c) Hamid Peywasti 2024 <hamid@respinar.com>
+ * (c) Hamid Peywasti
  *
  * @license MIT
  */
@@ -33,9 +33,10 @@ class TableOfContentsController extends AbstractContentElementController
         $template->set('selectorType', $selectorType);
         $template->set('articleSelector', $articleSelector);
         $template->set('headingSelector', $model->toc_headingSelector);
+        $template->set('tocId', 'toc-ce-' . $model->id);
 
-        // $GLOBALS['TL_CSS'][] = 'bundles/respinarcontaotoc/css/toc.css';
-        $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinarcontaotoc/js/toc.js';
+        $GLOBALS['TL_CSS'][] = 'bundles/respinartoc/css/toc.css';
+        $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinartoc/js/toc.js';
 
         return $template->getResponse();
     }
