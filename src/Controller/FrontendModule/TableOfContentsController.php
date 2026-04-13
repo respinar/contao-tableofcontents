@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * This file is part of Contao bxSlider Bundle.
+ * This file is part of Contao Table of Contents Bundle.
  *
  * (c) Hamid Peywasti 2024 <hamid@respinar.com>
  *
@@ -30,12 +30,12 @@ class TableOfContentsController extends AbstractFrontendModuleController
         $selectorType = $arrSelector['unit'] ?? "id";
         $articleSelector = $arrSelector['value'] ?? "main";
 
+        $template->set('toc_id', 'toc-' . $model->id);
         $template->set('toc_headline', $model->toc_headline);
         $template->set('selectorType', $selectorType);
         $template->set('articleSelector', $articleSelector);
         $template->set('headingSelector', $model->toc_headingSelector);
     
-        // $GLOBALS['TL_CSS'][] = 'bundles/respinarcontaotoc/css/toc.css';
         $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinarcontaotoc/js/toc.js';
 
         return $template->getResponse();
