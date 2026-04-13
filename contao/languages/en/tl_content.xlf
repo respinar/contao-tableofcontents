@@ -2,12 +2,6 @@
 <xliff version="1.1">
   <file datatype="php" source-language="en">
     <body>
-      <trans-unit id="tl_content.toc_title.0">
-        <source>Title of Table</source>
-      </trans-unit>
-      <trans-unit id="tl_content.toc_title.1">
-        <source>Add a custom title.</source>
-      </trans-unit>
       <trans-unit id="tl_content.toc_articleSelector.0">
         <source>Article selector</source>
       </trans-unit>
