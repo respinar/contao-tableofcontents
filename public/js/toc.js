@@ -56,7 +56,10 @@ function toc(tocId, selectorType, articleSelector, headingSelector) {
       }
 
       element.id = elementId;
-      anchor.href = "#" + elementId;
+      // Build from the full current URL so the Contao <base> tag cannot
+      // resolve the fragment against the site root (which would send the
+      // browser to the homepage). Preserves any existing query string.
+      anchor.href = window.location.href.split('#')[0] + "#" + elementId;
 
       if ("H3" === level) {
         if (mainLi) {
