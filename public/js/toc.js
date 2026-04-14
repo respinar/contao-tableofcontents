@@ -43,37 +43,40 @@ function toc(tocId, selectorType, articleSelector, headingSelector) {
       anchor.innerText = element.textContent;
       const level = element.nodeName;
 
+      // An H3 with no preceding H2 cannot be nested under a top-level item,
+      // so promote it to a top-level entry instead of silently dropping it.
+      const isNested = ("H3" === level) && !!mainLi;
+
       let elementId;
 
-      if ("H2" === level) {
+      if (isNested) {
+        elementId = "toc-" + h2Index + "-" + h3Index++;
+      } else {
         h2Index++;
         elementId = "toc-" + h2Index;
         h3Index = 1;
-      } else if ("H3" === level) {
-        elementId = "toc-" + h2Index + "-" + h3Index++;
-      } else {
-        continue;
       }
 
-      element.id = elementId;
+      // Do not overwrite an existing anchor id on the heading.
+      if (!element.id) {
+        element.id = elementId;
+      }
+
       // Build from the full current URL so the Contao <base> tag cannot
       // resolve the fragment against the site root (which would send the
       // browser to the homepage). Preserves any existing query string.
-      anchor.href = window.location.href.split('#')[0] + "#" + elementId;
+      anchor.href = window.location.href.split('#')[0] + "#" + element.id;
 
-      if ("H3" === level) {
-        if (mainLi) {
-          const subLi = document.createElement("li");
-          subLi.appendChild(anchor);
+      if (isNested) {
+        const subLi = document.createElement("li");
+        subLi.appendChild(anchor);
 
-          if (!isSibling) {
-            subUl = document.createElement("ul");
-          }
-          subUl.appendChild(subLi);
-          mainLi.appendChild(subUl);
-
+        if (!isSibling) {
+          subUl = document.createElement("ul");
           isSibling = true;
         }
+        subUl.appendChild(subLi);
+        mainLi.appendChild(subUl);
       } else {
         mainLi = document.createElement("li");
         mainLi.appendChild(anchor);
