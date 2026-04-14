@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 $GLOBALS['TL_DCA']['tl_content']['palettes']['table_of_contents'] = '
-    {type_legend},type;
+    {type_legend},type,title;
     {toc_legend},toc_headline,toc_articleSelector,toc_headingSelector;
     {template_legend:hide},customTpl;
     {protected_legend:hide},protected;
