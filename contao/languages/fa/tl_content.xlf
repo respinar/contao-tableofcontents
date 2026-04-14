@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+  <file datatype="php" source-language="en" target-language="fa">
+    <body>
+      <trans-unit id="tl_content.toc_headline.0">
+        <source>Title of Table</source>
+        <target>عنوان فهرست</target>
+      </trans-unit>
+      <trans-unit id="tl_content.toc_headline.1">
+        <source>Add a custom title.</source>
+        <target>یک عنوان دلخواه اضافه کنید.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.toc_articleSelector.0">
+        <source>Article selector</source>
+        <target>انتخاب‌گر مقاله</target>
+      </trans-unit>
+      <trans-unit id="tl_content.toc_articleSelector.1">
+        <source>Enter a css id or class name. The priority is with id. Leave empty to use #main.</source>
+        <target>یک شناسه (id) یا نام کلاس CSS وارد کنید. شناسه (id) اولویت دارد. برای استفاده از #main خالی بگذارید.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.toc_headingSelector.0">
+        <source>Headings</source>
+        <target>عنوان‌ها</target>
+      </trans-unit>
+      <trans-unit id="tl_content.toc_headingSelector.1">
+        <source>Select headings that want to be in table.</source>
+        <target>عنوان‌هایی را که باید در فهرست باشند انتخاب کنید.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.toc_legend">
+        <source>Table of Contents</source>
+        <target>فهرست مطالب</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
