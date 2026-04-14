@@ -10,7 +10,7 @@ declare(strict_types=1);
  * @license MIT
  */
 
-namespace Respinar\ContaoTocBundle\Controller\FrontendModule;
+namespace Respinar\TableOfContentsBundle\Controller\FrontendModule;
 
 use Contao\CoreBundle\Controller\FrontendModule\AbstractFrontendModuleController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsFrontendModule;
@@ -36,7 +36,7 @@ class TableOfContentsController extends AbstractFrontendModuleController
         $template->set('articleSelector', $articleSelector);
         $template->set('headingSelector', $model->toc_headingSelector);
 
-        $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinarcontaotoc/js/toc.js';
+        $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinartableofcontents/js/toc.js';
 
         return $template->getResponse();
     }

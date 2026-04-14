@@ -22,11 +22,11 @@
     },
     "autoload": {
         "psr-4": {
-            "Respinar\\ContaoTocBundle\\": "src/"
+            "Respinar\\TableOfContentsBundle\\": "src/"
         }
     },    
     "extra": {
-        "contao-manager-plugin": "Respinar\\ContaoTocBundle\\ContaoManager\\Plugin"
+        "contao-manager-plugin": "Respinar\\TableOfContentsBundle\\ContaoManager\\Plugin"
     },
     "config": {
         "allow-plugins": {

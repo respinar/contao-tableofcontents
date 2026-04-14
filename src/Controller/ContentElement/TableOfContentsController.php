@@ -10,7 +10,7 @@ declare(strict_types=1);
  * @license MIT
  */
 
-namespace Respinar\ContaoTocBundle\Controller\ContentElement;
+namespace Respinar\TableOfContentsBundle\Controller\ContentElement;
 
 use Contao\ContentModel;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
@@ -36,7 +36,7 @@ class TableOfContentsController extends AbstractContentElementController
         $template->set('articleSelector', $articleSelector);
         $template->set('headingSelector', $model->toc_headingSelector);
 
-        $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinarcontaotoc/js/toc.js';
+        $GLOBALS['TL_JAVASCRIPT'][] = 'bundles/respinartableofcontents/js/toc.js';
 
         return $template->getResponse();
     }
